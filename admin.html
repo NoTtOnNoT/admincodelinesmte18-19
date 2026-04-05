@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Panel | Matchmaking System</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link rel="stylesheet" href="admin-style.css">
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+        <script
+            src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+        <style>
+    body { display: none; } /* ซ่อนไว้ก่อน */
+    .logout-btn { position: absolute; top: 20px; right: 20px; background: #ff4757; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
+</style>
+
+        <button id="btn-logout" class="logout-btn"><i
+                class="fas fa-sign-out-alt"></i> ออกจากระบบ</button>
+        <style>
+        /* ส่วนที่เพิ่มสำหรับปุ่มตรวจสอบข้อมูล */
+        .admin-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .info-btn {
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-family: 'Kanit';
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .btn-check-junior { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .btn-check-senior { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .info-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); opacity: 0.9; }
+        
+        /* Modal Table Custom */
+        .swal-wide { width: 90% !important; }
+        .table-custom { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .table-custom th, .table-custom td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        .table-custom th { background-color: #f8f9fa; }
+        .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .status-complete { background: #d4edda; color: #155724; }
+        .status-incomplete { background: #f8d7da; color: #721c24; }
+    </style>
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <header>
+                <h1><i class="fas fa-user-shield"></i> ระบบจัดการสายรหัส</h1>
+                <p>Admin Dashboard</p>
+            </header>
+
+            <div class="admin-dashboard">
+                <button id="btn-view-juniors" class="info-btn btn-check-junior">
+                    <i class="fas fa-users"></i> ตรวจสอบการจับคู่
+                </button>
+                <button id="btn-view-seniors" class="info-btn btn-check-senior">
+                    <i class="fas fa-clipboard-check"></i> เช็คการกรอกข้อมูล
+                </button>
+            </div>
+
+            <div class="grid">
+                <section class="card shadow">
+                    <h3><i class="fas fa-link"></i> จับคู่</h3>
+                    <div class="form-group">
+                        <label><i class="fas fa-child"></i>
+                            เลือกน้องรหัส</label>
+                        <select id="junior-select" class="admin-input">
+                            <option value>-- เลือกชื่อน้องรหัส --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user-tie"></i>
+                            เลือกพี่รหัส</label>
+                        <select id="senior-select" class="admin-input">
+                            <option value>-- เลือกชื่อพี่รหัส --</option>
+                        </select>
+                    </div>
+                    <button id="btn-match" class="btn-primary"
+                        style="margin-top: 20px;">
+                        <i class="fas fa-check-circle"></i> บันทึกการจับคู่
+                    </button>
+                </section>
+
+                <section class="card shadow mt-4">
+                    <h3><i class="fas fa-table"></i> รายการจับคู่ปัจจุบัน</h3>
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="match-search"
+                            class="search-input"
+                            placeholder="ค้นหาชื่อน้องรหัส หรือ พี่รหัส...">
+                    </div>
+                    <div class="table-responsive"
+                        style="max-height: 350px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px;">
+                        <table id="match-table"
+                            style="width:100%; text-align: left; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid #eee;">
+                                    <th style="padding: 12px;">น้องรหัส</th>
+                                    <th style="padding: 12px;">พี่รหัส</th>
+                                    <th
+                                        style="padding: 12px; text-align: center;">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="match-list-body">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <script type="module" src="admin-script.js"></script>
+    </body>
+</html>

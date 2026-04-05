@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL_ACCESS_V4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --green: #00ff00;
+            --bg: #0a0a0a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--green);
+            font-family: 'Fira Code', monospace;
+            padding: 20px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-size: 14px; /* ปรับเล็กลงนิดหน่อยเพื่อให้ดูเหมือน Terminal จริง */
+            line-height: 1.5;
+        }
+
+        /* เอฟเฟกต์เส้นจอ TV เก่า */
+        body::before {
+            content: " ";
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 10;
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+
+        #terminal-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            padding-bottom: 20px;
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            background: var(--bg);
+            z-index: 5;
+        }
+
+        .prompt {
+            color: var(--green);
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        #cmd-input {
+            background: transparent;
+            border: none;
+            color: var(--green);
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+            width: 100%;
+            padding: 0;
+        }
+
+        #terminal-content::-webkit-scrollbar { width: 0; }
+
+        .error { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+        .success { color: #55ff55; text-shadow: 0 0 5px #55ff55; }
+        .dim { opacity: 0.4; font-size: 0.9em; } /* ข้อความสุ่มจะจางและเล็กกว่าปกติ */
+    </style>
+</head>
+<body onclick="document.getElementById('cmd-input').focus()">
+
+    <div id="terminal-content"></div>
+
+    <div class="input-area" id="input-container" style="display: none;">
+        <span class="prompt" id="prompt-label">login:</span>
+        <input type="text" id="cmd-input" autocomplete="off" spellcheck="false" autofocus>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCzuhfm2ZBifnYafFaUxMb_xCaW33KHBsg",
+            authDomain: "smte18-19.firebaseapp.com",
+            databaseURL: "https://smte18-19-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "smte18-19",
+            storageBucket: "smte18-19.firebasestorage.app",
+            messagingSenderId: "114273858896",
+            appId: "1:114273858896:web:4b5db82daf24d1fd7da855"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const terminal = document.getElementById('terminal-content');
+        const inputContainer = document.getElementById('input-container');
+        const cmdInput = document.getElementById('cmd-input');
+        const promptLabel = document.getElementById('prompt-label');
+
+        let step = 'email'; 
+        let credentials = { email: '', password: '' };
+        let isAuthenticating = false;
+
+        function print(text, className = '') {
+            const div = document.createElement('div');
+            div.className = className;
+            div.textContent = text;
+            terminal.appendChild(div);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // --- ระบบสุ่มข้อความ Background ---
+        const randomLogs = [
+            " [SCN] Scanning port 8080... No threats found.",
+            " [SYS] Kernel memory optimization complete.",
+            " [NET] Packet received from 10.0.8.22: ACK_SEQ_9921",
+            " [SEC] Firewall rules updated: 142 blocked IPs.",
+            " [TMP] CPU Temperature: 44.5°C",
+            " [DB] Syncing with remote node smte-v4-asia...",
+            " [LOG] User guest disconnected (Timeout)",
+            " [HD] Sector check: 100% healthy",
+            " [ENC] Rotating session keys..."
+        ];
+
+        function startBackgroundNoise() {
+            setInterval(() => {
+                if (!isAuthenticating) { // ไม่สุ่มตอนกำลังหมุนโหลด Login เพื่อไม่ให้รบกวน
+                    const log = randomLogs[Math.floor(Math.random() * randomLogs.length)];
+                    const timestamp = new Array(1).fill(new Date().toLocaleTimeString());
+                    print(`[${timestamp}]${log}`, 'dim');
+                }
+            }, 4000); // สุ่มทุกๆ 4 วินาที
+        }
+
+        // --- ระบบ Boot ---
+        async function init() {
+            print("SMTE_OS [Version 4.0.128] Booting...");
+            await new Promise(r => setTimeout(r, 800));
+            print("Checking peripherals...");
+            print("Network: 10Gbps Fiber Connected");
+            print("Security: RSA-4096 Ready");
+            print("------------------------------------------");
+            
+            startBackgroundNoise(); // เริ่มระบบสุ่มข้อความ
+
+            setTimeout(() => {
+                inputContainer.style.display = 'flex';
+                cmdInput.focus();
+            }, 500);
+        }
+
+        init();
+
+        cmdInput.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter') {
+                const value = cmdInput.value.trim();
+                if (!value && step === 'email') return;
+
+                if (step === 'email') {
+                    credentials.email = value;
+                    print(`login: ${value}`);
+                    step = 'password';
+                    promptLabel.textContent = 'password:';
+                    cmdInput.type = 'password';
+                    cmdInput.value = '';
+                } 
+                else if (step === 'password') {
+                    isAuthenticating = true;
+                    credentials.password = value;
+                    print(`password: ********`);
+                    inputContainer.style.display = 'none';
+                    
+                    print(">> Verifying credentials with Mainframe...");
+                    
+                    try {
+                        await signInWithEmailAndPassword(auth, credentials.email, credentials.password);
+                        print(">> ACCESS GRANTED.", "success");
+                        print(">> Initializing Admin Dashboard...");
+                        sessionStorage.setItem('isAdmin', 'true');
+                        setTimeout(() => window.location.href = 'admin.html', 1500);
+                    } catch (error) {
+                        print(">> ACCESS DENIED: Unauthorized Access Attempt.", "error");
+                        isAuthenticating = false;
+                        setTimeout(() => {
+                            step = 'email';
+                            promptLabel.textContent = 'login:';
+                            cmdInput.type = 'text';
+                            cmdInput.value = '';
+                            inputContainer.style.display = 'flex';
+                            cmdInput.focus();
+                        }, 1000);
+                    }
+                }
+            }
+        });
+
+        document.body.addEventListener('click', () => cmdInput.focus());
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+:root {
+    --admin-primary: #0f172a;
+    --accent: #3b82f6;
+    --bg: #f8fafc;
+    --text: #334155;
+    --success: #10b981;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 10px;
+    /* ลด padding ลงสำหรับมือถือ */
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 20px;
+    }
+}
+
+.admin-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 15px;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+/* --- Dashboard Buttons (New) --- */
+.admin-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* แบ่งครึ่งเสมอแม้ในมือถือ */
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.info-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 15px 10px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    /* ไอคอนอยู่บน ข้อความอยู่ล่างในมือถือ */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Kanit';
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+    .info-btn {
+        flex-direction: row;
+        /* กลับมาเป็นแนวนอนในคอม */
+        font-size: 1rem;
+        padding: 20px;
+    }
+}
+
+.btn-check-junior {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+.btn-check-senior {
+    background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+}
+
+.info-btn:active {
+    transform: scale(0.95);
+}
+
+.info-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* --- Grid & Cards --- */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Forms --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #64748b;
+}
+
+.admin-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1rem;
+    /* ป้องกัน iOS ซูมเข้าตอนกดเลือก */
+    background: white;
+    appearance: none;
+    /* ลบสไตล์เดิมของ browser */
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+
+/* --- Tables & Status --- */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* เลื่อนไหลลื่นใน iOS */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 300px;
+}
+
+th {
+    background-color: #f1f5f9;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #475569;
+}
+
+td,
+th {
+    padding: 12px 10px;
+    text-align: left;
+}
+
+.status-pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-complete {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-incomplete {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* --- Modal Table (SweetAlert) --- */
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.table-custom th,
+.table-custom td {
+    border: 1px solid #e2e8f0;
+    padding: 10px;
+    font-size: 0.85rem;
+}
+
+/* ล้างคู่รหัส */
+.btn-del {
+    background: #fff1f2;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.btn-del:hover {
+    background: #fee2e2;
+}
+
+.swal-wide {
+    width: 90% !important;
+    max-width: 800px !important;
+}
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+.table-custom th, .table-custom td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 0.9rem;
+}
+.table-custom th {
+    background-color: #f8f9fa;
+}
+
+/* คุมความกว้างของ Container หลัก */
+.admin-container {
+    max-width: 1800px; /* ปรับจาก 1000px เป็น 1400px หรือ 95% เพื่อให้กว้างขึ้น */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ทำให้หัวตารางติดอยู่กับด้านบนเวลาเลื่อน (Sticky Header) */
+#match-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: white; /* ต้องใส่พื้นหลังเพื่อไม่ให้ตัวหนังสือทับกัน */
+    z-index: 10;
+    box-shadow: 0 2px 2px -1px rgba(0,0,0,0.1); /* เพิ่มเส้นใต้บางๆ ให้ดูสวย */
+}
+
+/* สไตล์ช่องค้นหา */
+.search-container {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Kanit';
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* ปรับแต่งให้เข้ากับฟอนต์ Kanit */
+.choices__inner {
+    border-radius: 8px !important;
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    font-family: 'Kanit', sans-serif;
+    min-height: 45px !important;
+}
+
+.choices__list--dropdown .choices__item--selectable {
+    font-family: 'Kanit', sans-serif;
+}
+
+/* สี Highlight เวลาเลือก */
+.choices[data-type*="select-one"] .choices__inner {
+    padding-bottom: 5px;
+}
